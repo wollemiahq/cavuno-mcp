@@ -1,6 +1,6 @@
 # Distributing Cavuno across agent stores and directories
 
-Cavuno hosts two MCP endpoints:
+Cavuno hosts three MCP endpoints:
 
 - `https://mcp.cavuno.com/mcp` uses code mode: a `search` tool to discover the
   API and an `execute` tool that runs requests against it. The official
@@ -13,6 +13,9 @@ Cavuno hosts two MCP endpoints:
   `execute` tool. The Claude plugin (`.claude-plugin/plugin.json` and
   `.mcp.json`) uses this endpoint so that it matches the Claude connector
   listing.
+- `https://mcp.cavuno.com/mcp/plugin` is the ChatGPT plugin endpoint. It
+  exposes individually named operation tools with read/write annotations and
+  backs the published [Cavuno plugin in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ad6e36bbcf881918370beb368e08cb7).
 
 This repository packages installable plugin manifests for Cursor, Claude,
 Codex/ChatGPT, Grok Build, and VS Code / GitHub Copilot.
@@ -44,17 +47,19 @@ Codex/ChatGPT, Grok Build, and VS Code / GitHub Copilot.
 
 ### Codex / ChatGPT Plugins
 
-Submission is deferred: the OpenAI directory does not accept generic code executors such as the `execute` tool this plugin uses.
+The Cavuno plugin is live in ChatGPT at
+<https://chatgpt.com/plugins/plugin_asdk_app_6ad6e36bbcf881918370beb368e08cb7>,
+backed by `https://mcp.cavuno.com/mcp/plugin`.
+
+For updates:
 
 1. Verify OpenAI org identity and Apps Management write access.
-2. Register the MCP URL in ChatGPT developer mode, then fill `.app.json` from
-   `.app.json.example` with the `plugin_asdk_app…` / apps id.
-3. Point `.codex-plugin/plugin.json` `apps` at `./.app.json` once that id
-   exists.
-4. Submit via the OpenAI plugin submission portal:
+2. Package and validate the OpenAI plugin bundle targeting
+   `https://mcp.cavuno.com/mcp/plugin`.
+3. Submit updates via the OpenAI plugin submission portal:
    https://developers.openai.com/plugins/deploy/submission
-5. Provide Universal MCP URL, demo credentials, tool annotations, domain
-   verification, 5 positive and 3 negative tests, then publish after approval.
+4. Confirm OAuth, tool annotations, domain verification, and review test cases,
+   then publish after approval.
 
 ### Grok Build
 
