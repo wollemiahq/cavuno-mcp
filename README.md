@@ -1,13 +1,24 @@
 # Cavuno MCP
 
-Connect Claude, Cursor, Codex, and other MCP clients to your Cavuno job board.
+Connect Claude, ChatGPT, Cursor, Codex, and other MCP clients to your Cavuno job board.
 
 This repository contains connection instructions, registry metadata, client
 compatibility information, and issue reporting for Cavuno’s hosted Model
 Context Protocol server.
 
+**Using Claude on the web or Claude Desktop?** Add Cavuno from Claude's
+connector directory: <https://claude.ai/directory/cavuno>. Setup guide:
+<https://cavuno.com/docs/claude>.
+
+**Using ChatGPT?** Add the Cavuno plugin:
+<https://chatgpt.com/plugins/plugin_asdk_app_6ad6e36bbcf881918370beb368e08cb7>.
+Setup guide: <https://cavuno.com/docs/chatgpt>.
+
+- Claude connector directory listing: <https://claude.ai/directory/cavuno>
+- ChatGPT plugin: <https://chatgpt.com/plugins/plugin_asdk_app_6ad6e36bbcf881918370beb368e08cb7>
 - MCP endpoint: `https://mcp.cavuno.com/mcp`
 - Claude connector endpoint: `https://mcp.cavuno.com/mcp/connector`
+- ChatGPT plugin endpoint: `https://mcp.cavuno.com/mcp/plugin`
 - Cavuno: <https://cavuno.com>
 - Documentation: <https://cavuno.com/docs/mcp>
 - Registry metadata: [`server.json`](./server.json)
@@ -35,8 +46,9 @@ clients may instead send a Cavuno API key as a bearer token.
 `search` and run them with `execute`. `https://mcp.cavuno.com/mcp/connector`
 serves Claude's connector directory and the Claude plugin, with separate
 `search`, `read`, `query`, `create`, `update` and `delete` tools instead of
-`execute`.
-Both reach the same Cavuno API.
+`execute`. `https://mcp.cavuno.com/mcp/plugin` serves the ChatGPT plugin with
+individually named operation tools.
+All three reach the same Cavuno API.
 
 ## Install as a plugin
 
@@ -46,7 +58,8 @@ This repository packages Cavuno MCP for agent plugin stores.
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Cursor**            | Install from Cursor Marketplace once listed, or load this repository as a plugin. Manual MCP: add `https://mcp.cavuno.com/mcp` to `~/.cursor/mcp.json`.     |
 | **Claude**            | Connectors Directory once listed, or `/plugin marketplace add wollemiahq/cavuno-mcp` then install `cavuno`. Custom connector URL: `https://mcp.cavuno.com/mcp/connector`. |
-| **Codex / ChatGPT**   | Local use: load `.codex-plugin`, which connects through `mcp.json`.                                                                                          |
+| **ChatGPT**           | Install the [Cavuno plugin](https://chatgpt.com/plugins/plugin_asdk_app_6ad6e36bbcf881918370beb368e08cb7) (`https://mcp.cavuno.com/mcp/plugin`), or add `https://mcp.cavuno.com/mcp` in Developer mode. |
+| **Codex**             | Local use: load `.codex-plugin`, which connects through `mcp.json`.                                                                                          |
 | **Grok Build**        | `grok plugin install` from the xAI marketplace once the catalog PR merges.                                                                                   |
 | **VS Code / Copilot** | Add `wollemiahq/cavuno-mcp` to `chat.plugins.marketplaces`, or run **Chat: Install Plugin From Source**.                                                     |
 
