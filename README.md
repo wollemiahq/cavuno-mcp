@@ -57,7 +57,7 @@ This repository packages Cavuno MCP for agent plugin stores.
 | Client                | How to install                                                                                                                                               |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Cursor**            | Install from Cursor Marketplace once listed, or load this repository as a plugin. Manual MCP: add `https://mcp.cavuno.com/mcp` to `~/.cursor/mcp.json`.     |
-| **Claude**            | Connectors Directory once listed, or `/plugin marketplace add wollemiahq/cavuno-mcp` then install `cavuno`. Custom connector URL: `https://mcp.cavuno.com/mcp/connector`. |
+| **Claude**            | Add it from the [Connectors Directory](https://claude.ai/directory/cavuno), or `/plugin marketplace add wollemiahq/cavuno-mcp` then install `cavuno`. Custom connector URL: `https://mcp.cavuno.com/mcp/connector`. |
 | **ChatGPT**           | Install the [Cavuno plugin](https://chatgpt.com/plugins/plugin_asdk_app_6ad6e36bbcf881918370beb368e08cb7) (`https://mcp.cavuno.com/mcp/plugin`), or add `https://mcp.cavuno.com/mcp` in Developer mode. |
 | **Codex**             | Local use: load `.codex-plugin`, which connects through `mcp.json`.                                                                                          |
 | **Grok Build**        | `grok plugin install` from the xAI marketplace once the catalog PR merges.                                                                                   |
